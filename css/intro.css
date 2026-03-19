@@ -1,0 +1,276 @@
+/* ================================================================
+   INTRO SCREEN
+   ================================================================ */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #050507;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Noise grain */
+#intro-screen::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+/* Scanlines */
+#intro-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255,255,255,0.006) 3px,
+    rgba(255,255,255,0.006) 6px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── 3D Bottle canvas ── */
+#bottle-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 1;
+  transition: opacity 1.8s ease-out;
+}
+
+#bottle-canvas.fade-out {
+  opacity: 0;
+}
+
+/* ── Glow behind bottle ── */
+#bottle-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,191,204,0.04) 0%, transparent 70%);
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.8; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* ── Reveal layer (image + text) ── */
+#intro-reveal {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+#intro-reveal.visible {
+  opacity: 1;
+}
+
+/* ── Photo — raw, no frame ── */
+#intro-photo {
+  max-width: 260px;
+  max-height: 260px;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 1.5s ease, transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#intro-photo.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Welcome text — oldschool glitch flicker ── */
+#intro-text {
+  font-family: 'VT323', monospace;
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  position: relative;
+}
+
+#intro-text.reveal {
+  animation: text-flicker 3s ease-out forwards;
+}
+
+@keyframes text-flicker {
+  0%   { opacity: 0; }
+  4%   { opacity: 0.6; }
+  6%   { opacity: 0.1; }
+  8%   { opacity: 0.7; }
+  10%  { opacity: 0; }
+  16%  { opacity: 0; }
+  18%  { opacity: 0.5; }
+  20%  { opacity: 0.05; }
+  24%  { opacity: 0; }
+  30%  { opacity: 0; }
+  34%  { opacity: 0.6; }
+  36%  { opacity: 0.2; }
+  40%  { opacity: 0.8; }
+  42%  { opacity: 0.3; }
+  46%  { opacity: 0; }
+  52%  { opacity: 0; }
+  56%  { opacity: 0.5; }
+  58%  { opacity: 0.8; }
+  60%  { opacity: 0.3; }
+  64%  { opacity: 0.7; }
+  68%  { opacity: 0.9; }
+  70%  { opacity: 0.4; }
+  76%  { opacity: 0.85; }
+  80%  { opacity: 0.6; }
+  86%  { opacity: 0.9; }
+  92%  { opacity: 0.75; }
+  96%  { opacity: 0.9; }
+  100% { opacity: 0.85; }
+}
+
+/* CRT glow on text */
+#intro-text.reveal::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: rgba(245, 191, 204, 0.15);
+  filter: blur(6px);
+  animation: text-flicker 3s ease-out forwards;
+}
+
+/* ── Skip hint ── */
+#intro-skip {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.1);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s;
+  padding: 8px 16px;
+}
+
+#intro-skip:hover {
+  color: rgba(255,255,255,0.3);
+}
+
+/* ── Fade out entire intro ── */
+#intro-screen.fade-out {
+  opacity: 0;
+  transition: opacity 1.2s ease-out;
+  pointer-events: none;
+}
+
+/* ── Particles ── */
+.intro-particle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  z-index: 2;
+  animation: float-particle linear infinite;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% {
+    transform: translateY(-100vh) translateX(var(--drift));
+    opacity: 0;
+  }
+}
+
+/* ================================================================
+   HYPE TRANSITION
+   ================================================================ */
+#hype-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #050507;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hype-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#hype-screen.flash .hype-flash {
+  animation: hype-flash-out 0.6s ease-out forwards;
+}
+
+@keyframes hype-flash-out {
+  0%   { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+#hype-screen.fade-out {
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+  pointer-events: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  #intro-photo {
+    max-width: 180px;
+    max-height: 180px;
+  }
+
+  #intro-text {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+}

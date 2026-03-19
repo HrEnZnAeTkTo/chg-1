@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG — ADMIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen" class="ready">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Chernogolovka gang</h1>
+    </div>
+    <div class="login-body">
+      <label class="field-label" for="inp-email">E-MAIL</label>
+      <input class="field-input" type="email" id="inp-email" placeholder="admin@mail.ru" autocomplete="email">
+
+      <label class="field-label" for="inp-pass">ПАРОЛЬ</label>
+      <input class="field-input" type="password" id="inp-pass" placeholder="--------" autocomplete="current-password">
+
+      <div id="login-error"></div>
+
+      <button class="btn-primary" onclick="AdminAuth.login()">ВОЙТИ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="admin-app">
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-logo">CG<span>admin panel</span></div>
+      <div class="admin-nav">
+        <div class="admin-nav-item active" onclick="Admin.navigate('dashboard',this)" id="anav-dash"></div>
+        <div class="admin-nav-item" onclick="Admin.navigate('drinks',this)" id="anav-drinks"></div>
+        <div class="admin-nav-item" onclick="Admin.navigate('guests-mgmt',this)" id="anav-guests"></div>
+        <div class="admin-nav-item" onclick="Admin.navigate('tasks-mgmt',this)" id="anav-tasks"></div>
+        <div class="admin-nav-item" onclick="Admin.navigate('orders',this)" id="anav-orders"></div>
+      </div>
+      <div class="admin-nav-bottom">
+        <button class="btn-logout" onclick="AdminAuth.logout()" id="btn-admin-logout"></button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+
+      <!-- DASHBOARD -->
+      <div class="admin-section active" id="admin-dashboard">
+        <div class="admin-section-title" id="atitle-dash"></div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-guests">0</div>
+            <div class="stat-label">Гостей</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-drinks">0</div>
+            <div class="stat-label">Напитков</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-tasks">0</div>
+            <div class="stat-label">Активных заданий</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-orders">0</div>
+            <div class="stat-label">Заказов</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS MGMT -->
+      <div class="admin-section" id="admin-drinks">
+        <div class="admin-section-title" id="atitle-drinks"></div>
+
+        <div class="admin-form">
+          <div class="admin-form-title">Добавить напиток</div>
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label>Название</label>
+              <input type="text" id="drink-name" placeholder="Jagermeister">
+            </div>
+            <div class="admin-form-group">
+              <label>Тип</label>
+              <select id="drink-type">
+                <option value="beer">Пиво</option>
+                <option value="shot">Шот</option>
+                <option value="bottle">Крепкое</option>
+                <option value="cocktail">Коктейль</option>
+                <option value="wine">Вино</option>
+                <option value="water">Безалко</option>
+                <option value="energy">Энергетик</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label>Цена</label>
+              <input type="text" id="drink-price" placeholder="400 p">
+            </div>
+            <div class="admin-form-group">
+              <label>Описание</label>
+              <input type="text" id="drink-desc" placeholder="50 мл">
+            </div>
+          </div>
+          <button class="btn-admin" onclick="Admin.addDrink()">ДОБАВИТЬ</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>ID</th><th>НАЗВАНИЕ</th><th>ТИП</th><th>ЦЕНА</th><th>ОПИСАНИЕ</th><th></th></tr>
+            </thead>
+            <tbody id="admin-drinks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GUESTS MGMT -->
+      <div class="admin-section" id="admin-guests-mgmt">
+        <div class="admin-section-title" id="atitle-guests"></div>
+
+        <div class="admin-form">
+          <div class="admin-form-title">Добавить гостя</div>
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label>Имя</label>
+              <input type="text" id="guest-name" placeholder="Иван И.">
+            </div>
+            <div class="admin-form-group">
+              <label>Статус</label>
+              <select id="guest-status">
+                <option value="noob">NOOB</option>
+                <option value="pro">PRO</option>
+                <option value="hacker">HACKER</option>
+                <option value="god">GOD</option>
+                <option value="ultra">ULTRA</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label>Лимит приглашений</label>
+              <input type="number" id="guest-invite-limit" value="3" min="0" max="50">
+            </div>
+            <div class="admin-form-group">
+              <label>Заметка</label>
+              <input type="text" id="guest-note" placeholder="заметка...">
+            </div>
+          </div>
+          <button class="btn-admin" onclick="Admin.addGuest()">ДОБАВИТЬ</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>ID</th><th>ИМЯ</th><th>RSVP</th><th>СТАТУС</th><th>КОД</th><th>ПРИГЛАСИЛ</th><th>INV</th><th>ЛИМИТ</th><th>ЗАМЕТКА</th><th>ИЗМЕНИТЬ</th><th></th></tr>
+            </thead>
+            <tbody id="admin-guests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TASKS MGMT -->
+      <div class="admin-section" id="admin-tasks-mgmt">
+        <div class="admin-section-title" id="atitle-tasks"></div>
+
+        <div class="admin-form">
+          <div class="admin-form-title">Создать задание</div>
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label>Название</label>
+              <input type="text" id="task-title" placeholder="Принести лёд">
+            </div>
+            <div class="admin-form-group">
+              <label>Описание</label>
+              <input type="text" id="task-desc" placeholder="Подробности...">
+            </div>
+            <div class="admin-form-group">
+              <label>Приоритет</label>
+              <select id="task-priority">
+                <option value="open">Обычное</option>
+                <option value="urgent">Срочное</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-admin" onclick="Admin.addTask()">СОЗДАТЬ</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>ID</th><th>НАЗВАНИЕ</th><th>ОПИСАНИЕ</th><th>СТАТУС</th><th></th></tr>
+            </thead>
+            <tbody id="admin-tasks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="admin-section" id="admin-orders">
+        <div class="admin-section-title" id="atitle-orders">
+          <button class="btn-admin" onclick="Admin.loadOrders().then(()=>Admin.renderStats())" style="margin-left:12px;font-size:11px;padding:4px 12px;">ОБНОВИТЬ</button>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="order-log" id="orders-log"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- SCRIPTS -->
+<script src="js/icons.js"></script>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  // Inject SVG icons
+  document.getElementById('anav-dash').innerHTML    = Icons.dashboard + '<span>Dashboard</span>';
+  document.getElementById('anav-drinks').innerHTML  = Icons.bar + '<span>Напитки</span>';
+  document.getElementById('anav-guests').innerHTML  = Icons.guests + '<span>Гости</span>';
+  document.getElementById('anav-tasks').innerHTML   = Icons.tasks + '<span>Задания</span>';
+  document.getElementById('anav-orders').innerHTML  = Icons.order + '<span>Заказы</span>';
+  document.getElementById('btn-admin-logout').innerHTML = Icons.logout + ' ВЫЙТИ';
+
+  document.getElementById('atitle-dash').innerHTML    = Icons.dashboard + ' DASHBOARD';
+  document.getElementById('atitle-drinks').innerHTML  = Icons.bar + ' НАПИТКИ';
+  document.getElementById('atitle-guests').innerHTML  = Icons.guests + ' ГОСТИ';
+  document.getElementById('atitle-tasks').innerHTML   = Icons.tasks + ' ЗАДАНИЯ';
+  document.getElementById('atitle-orders').innerHTML  = Icons.order + ' ЗАКАЗЫ';
+</script>
+</body>
+</html>

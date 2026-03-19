@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CHERNOGOLOVKA GANG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================================================================
+     HYPE TRANSITION
+     ================================================================ -->
+<div id="hype-screen">
+  <div class="hype-flash"></div>
+</div>
+
+<!-- ================================================================
+     INTRO
+     ================================================================ -->
+<div id="intro-screen">
+  <div id="bottle-glow"></div>
+  <canvas id="bottle-canvas"></canvas>
+  <div id="intro-reveal">
+    <img id="intro-photo" src="assets/intro/dominic.png" alt="">
+    <div id="intro-text" data-text="Welcome to Chernogolovka gang">Welcome to Chernogolovka gang</div>
+  </div>
+  <div id="intro-skip">skip</div>
+</div>
+
+<!-- ================================================================
+     WELCOME — first time RSVP
+     ================================================================ -->
+<div id="welcome-screen">
+  <div class="welcome-card">
+    <div class="welcome-header">CHERNOGOLOVKA</div>
+    <div class="welcome-body" id="welcome-body"></div>
+    <div class="welcome-buttons">
+      <button class="btn-welcome btn-yes" onclick="Auth.rsvp('yes')">ДА Я ХОЧУ!!!!</button>
+      <button class="btn-welcome btn-no" onclick="Auth.rsvp('no')">НЕТ Я НЕ ХОЧУ!!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     DECLINE — sad screen
+     ================================================================ -->
+<div id="decline-screen">
+  <div class="decline-content">
+    <div class="decline-face">:(</div>
+    <div class="decline-text">Жаль, что не придёшь</div>
+  </div>
+</div>
+
+<!-- ================================================================
+     LOGIN — invite code
+     ================================================================ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Chernogolovka gang</h1>
+    </div>
+    <div class="login-body">
+      <label class="field-label" for="inp-invite">КОД ПРИГЛАШЕНИЯ</label>
+      <input class="field-input" type="text" id="inp-invite" placeholder="Xk9mQ2" autocomplete="off" spellcheck="false">
+
+      <div id="login-error"></div>
+
+      <button class="btn-primary" onclick="Auth.login()">ВОЙТИ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     APP
+     ================================================================ -->
+<div id="app">
+
+  <!-- PROFILE BAR -->
+  <div id="profile-bar">
+    <div class="profile-left">
+      <div class="profile-avatar" id="profile-avatar"></div>
+      <div class="profile-info">
+        <div>
+          <div class="profile-name" id="profile-name">---</div>
+          <div class="profile-email" id="profile-email"></div>
+        </div>
+        <div class="status-badge s-noob" id="status-badge">
+          <span class="dot"></span>
+          <span id="status-text">NOOB</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="Auth.logout()">ВЫЙТИ</button>
+  </div>
+
+  <!-- NAV -->
+  <div id="nav">
+    <div class="nav-item active" onclick="UI.navigate('info',this)" id="nav-info"></div>
+    <div class="nav-item" onclick="UI.navigate('alcohol',this)" id="nav-bar"></div>
+    <div class="nav-item" onclick="UI.navigate('tasks',this)" id="nav-tasks"></div>
+    <div class="nav-item" onclick="UI.navigate('guests',this)" id="nav-guests"></div>
+    <div class="nav-item" onclick="UI.navigate('vip',this)" id="nav-vip"></div>
+    <div class="nav-item" onclick="UI.navigate('invite',this)" id="nav-invite"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="main-content">
+
+    <!-- BAR -->
+    <div class="section" id="section-alcohol">
+      <div class="section-title" id="title-bar"></div>
+      <div class="wip-notice">В РАЗРАБОТКЕ</div>
+      <div class="drink-gallery-wrap" style="display:none;">
+        <div class="drink-filters" id="drink-filters"></div>
+        <div class="drink-grid" id="drink-grid"></div>
+        <div class="order-bar">
+          <button class="btn-order" onclick="Data.orderSelected()">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="order-custom">
+          <div class="order-custom-label">ИЛИ НАПИШИ СВОЙ ЗАКАЗ</div>
+          <div class="order-custom-row">
+            <input class="field-input" type="text" id="custom-order" placeholder="Что хочешь выпить...">
+            <button class="btn-order" onclick="Data.orderCustom()">ОТПРАВИТЬ</button>
+          </div>
+        </div>
+        <div class="my-orders" id="my-orders"></div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="section" id="section-tasks">
+      <div class="section-title" id="title-tasks"></div>
+      <div class="wip-notice">В РАЗРАБОТКЕ</div>
+      <div class="tasks-list" id="tasks-list" style="display:none;"></div>
+    </div>
+
+    <!-- GUESTS -->
+    <div class="section" id="section-guests">
+      <div class="section-title" id="title-guests"></div>
+      <div class="search-bar" id="search-bar">
+        <input class="search-input" type="text" id="guest-search"
+          placeholder="Поиск по имени..."
+          oninput="Data.filterGuests(this.value)">
+      </div>
+      <div class="guest-table-wrap">
+        <table class="guest-table">
+          <thead>
+            <tr><th>#</th><th>ИМЯ</th><th>СТАТУС</th><th>ЗАМЕТКА</th></tr>
+          </thead>
+          <tbody id="guests-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIP -->
+    <div class="section" id="section-vip">
+      <div class="section-title" id="title-vip"></div>
+      <div class="vip-tiers" id="vip-tiers"></div>
+    </div>
+
+    <!-- INFO -->
+    <div class="section active" id="section-info">
+      <div class="section-title" id="title-info"></div>
+      <div class="info-content" id="info-content"></div>
+    </div>
+
+    <!-- INVITE -->
+    <div class="section" id="section-invite">
+      <div class="section-title" id="title-invite"></div>
+      <div id="invite-section"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/icons.js"></script>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Inject SVG icons
+  document.getElementById('nav-bar').innerHTML = Icons.bar + '<span>Бар</span>';
+  document.getElementById('nav-tasks').innerHTML = Icons.tasks + '<span>Задания</span>';
+  document.getElementById('nav-guests').innerHTML = Icons.guests + '<span>Гости</span>';
+  document.getElementById('nav-vip').innerHTML = Icons.vip + '<span>VIP</span>';
+  document.getElementById('nav-info').innerHTML = Icons.tasks + '<span>Инфо</span>';
+  document.getElementById('nav-invite').innerHTML = Icons.plus + '<span>Пригласить</span>';
+
+  document.getElementById('title-bar').innerHTML = Icons.bar + ' БАР';
+  document.getElementById('title-tasks').innerHTML = Icons.tasks + ' ЗАДАНИЯ';
+  document.getElementById('title-guests').innerHTML = Icons.guests + ' ГОСТИ';
+  document.getElementById('title-vip').innerHTML = Icons.vip + ' VIP СТАТУС';
+  document.getElementById('title-info').innerHTML = Icons.tasks + ' ИНФО';
+  document.getElementById('title-invite').innerHTML = Icons.plus + ' ПРИГЛАСИТЬ';
+
+  document.getElementById('search-bar').insertAdjacentHTML('afterbegin', Icons.search);
+
+  // Drink filters
+  const types = [
+    { key: 'all', label: 'ВСЕ' },
+    { key: 'beer', label: 'ПИВО' },
+    { key: 'shot', label: 'ШОТЫ' },
+    { key: 'bottle', label: 'КРЕПКОЕ' },
+    { key: 'cocktail', label: 'КОКТЕЙЛИ' },
+    { key: 'wine', label: 'ВИНО' },
+    { key: 'water', label: 'БЕЗАЛКО' },
+    { key: 'energy', label: 'ЭНЕРГЕТИКИ' },
+  ];
+  document.getElementById('drink-filters').innerHTML = types.map(t =>
+    `<button class="drink-filter${t.key === 'all' ? ' active' : ''}" onclick="Data.filterDrinks('${t.key}', this)">${t.label}</button>`
+  ).join('');
+</script>
+</body>
+</html>
